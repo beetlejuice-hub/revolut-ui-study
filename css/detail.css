@@ -109,7 +109,7 @@
 .month-pills{
   display:flex;
   align-items:center;
-  gap:4px;
+  gap:3px;
   margin-top:16px;
   overflow-x:auto;
   scrollbar-width:none;
@@ -120,7 +120,7 @@
 .mpill{
   flex:0 0 auto;
   height:35px;
-  padding:0 6px;
+  padding:0 5px;
   border-radius:18px;
   background:transparent;
   border:1px solid transparent;
