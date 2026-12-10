@@ -130,6 +130,13 @@
     R.renderDetail();
     R.renderMonthPills();
     updateDetailHeader();
+    /* Keep the newest month visible on narrow screens. */
+    const onPill = monthPills.querySelector('.mpill.on');
+    if (onPill) {
+      const max = Math.max(0, monthPills.scrollWidth - monthPills.clientWidth);
+      const want = onPill.offsetLeft + onPill.offsetWidth - monthPills.clientWidth + 14;
+      monthPills.scrollLeft = Math.min(max, Math.max(0, want));
+    }
   }
   function closeDetail() {
     detailOpen = false;

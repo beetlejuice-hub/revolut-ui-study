@@ -29,6 +29,8 @@
     tabac: { src: 'img/logos/tabac.png', cls: 'lg-tabac' },
     woodland: { src: 'img/logos/woodland.png', cls: 'lg-woodland' },
     kie: { src: 'img/logos/kie-crop.png', cls: 'lg-kie' },
+    fal: { src: 'img/logos/fal-crop.png', cls: 'lg-fal' },
+    orange: { src: 'img/logos/orange-crop.png', cls: 'lg-orange' },
     kfc: { src: 'img/logos/kfc-crop.png', cls: 'lg-kfc' },
     malna: { src: 'img/logos/malna-crop.png', cls: 'lg-malna' },
     bank: { src: 'img/logos/bank-card.png', cls: 'lg-bank' }
@@ -265,9 +267,9 @@
   /* ---------- history ---------- */
   function detailRow(t) {
     const timeTxt = D.shortTime(t.time);
-    const sub = t.sub2
-      ? esc(timeTxt)
-      : esc(t.note ? t.note + (t.time ? ' · ' + timeTxt : '') : timeTxt);
+    let subTxt = t.note ? t.note + (t.time ? ' · ' + timeTxt : '') : timeTxt;
+    if (t.meta) subTxt += (subTxt ? ' · ' : '') + t.meta;
+    const sub = t.sub2 ? esc(timeTxt) : esc(subTxt);
     const sub2 = t.sub2 ? `<span class="dsub2">${esc(t.sub2)}</span>` : '';
     const alt = t.alt ? `<span class="amt-alt">${esc(t.alt)}</span>` : '';
     const amt = t.hideAmount
@@ -284,7 +286,7 @@
   }
 
   function groupHTML(g) {
-    const total = D.sum(g.rows);
+    const total = typeof g.total === 'number' ? g.total : D.sum(g.rows);
     const totalHTML = g.rows.length
       ? `<span class="dgroup-total">${D.fmtSigned(total)}</span>`
       : '';

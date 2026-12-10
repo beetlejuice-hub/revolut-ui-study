@@ -39,6 +39,28 @@
      carries an ISO date so the "Today" / "Yesterday" labels stay correct. */
   const HISTORY = [
     {
+      key: 'dec9', label: 'December 9.', date: '2026-12-09', month: '2026-12',
+      rows: [
+        { id: 'h-fal-1', name: 'fal.ai', amount: -49.44, time: '20:06', alt: '-10 $', icon: 'fal', cat: 'AI subscription' },
+        { id: 'h-kie-2', name: 'kie.ai', amount: -24.74, time: '11:20', alt: '-5 $', icon: 'kie', cat: 'AI subscription' }
+      ]
+    },
+    {
+      /* The card verification is listed next to the settled charge, but the
+         day total in the reference screenshot only counts the settlement. */
+      key: 'dec8', label: 'December 8.', date: '2026-12-08', month: '2026-12', total: -5.36,
+      rows: [
+        { id: 'h-orange-2', name: 'Orange', amount: -5.36, time: '20:50', icon: 'orange', cat: 'Mobile' },
+        { id: 'h-orange-1', name: 'Orange', amount: -5.36, time: '20:49', meta: 'Card verification', icon: 'orange', cat: 'Mobile' }
+      ]
+    },
+    {
+      key: 'dec4', label: 'December 4.', date: '2026-12-04', month: '2026-12',
+      rows: [
+        { id: 'h-kie-3', name: 'kie.ai', amount: -24.80, time: '17:56', alt: '-5 $', icon: 'kie', cat: 'AI subscription' }
+      ]
+    },
+    {
       key: 'nov25', label: 'November 25.', date: '2026-11-25', month: '2026-11',
       rows: [
         { id: 'h-kie-1', name: 'kie.ai', amount: -49.08, time: '15:42', alt: '-10 $', icon: 'kie', cat: 'AI subscription' },
@@ -173,7 +195,8 @@
     { key: '2026-08', label: 'August' },
     { key: '2026-09', label: 'September' },
     { key: '2026-10', label: 'October' },
-    { key: '2026-11', label: 'November' }
+    { key: '2026-11', label: 'November' },
+    { key: '2026-12', label: 'December' }
   ];
 
   const CARDS = [
@@ -250,6 +273,10 @@
 
   const HISTORY_BY_KEY = {};
   HISTORY.forEach((g) => { HISTORY_BY_KEY[g.key] = g; });
+  /* Groups whose reference day total differs from the plain sum of their
+     visible rows (for example, a card verification listed next to a charge). */
+  const GROUP_TOTALS = {};
+  HISTORY.forEach((g) => { if (typeof g.total === 'number') GROUP_TOTALS[g.date] = g.total; });
   /* Group keys that existed in earlier builds but no longer have a static
      group, so custom rows saved against them are not lost. */
   const LEGACY_GROUP_DATES = { nov13: '2026-11-13' };
@@ -273,6 +300,8 @@
     { key: 'mag', label: 'Mag' },
     { key: 'anthropic', label: 'Anthropic' },
     { key: 'kie', label: 'kie.ai' },
+    { key: 'fal', label: 'fal.ai' },
+    { key: 'orange', label: 'Orange' },
     { key: 'tbf', label: 'Tbf Sweet Build' },
     { key: 'kfc', label: 'KFC' },
     { key: 'dining', label: 'Dining' },
@@ -536,6 +565,7 @@
           date,
           label: groupLabel(date),
           month: date.slice(0, 7),
+          total: GROUP_TOTALS[date],
           rows: []
         });
       }

@@ -114,6 +114,7 @@
   overflow-x:auto;
   scrollbar-width:none;
   padding-bottom:1px;
+  padding-right:18px;
 }
 .month-pills::-webkit-scrollbar{display:none}
 .mpill{
